@@ -1,0 +1,27 @@
+C_OPT=-O3 -fcse-follow-jumps -fcse-skip-blocks \
+	-ffast-math -ffunction-cse -fforce-addr\
+        -fno-inline\
+	-fomit-frame-pointer -fpeephole -fno-keep-static-consts\
+	-fstrength-reduce -fthread-jumps\
+	-fno-unroll-loops -fno-keep-static-consts -frerun-loop-opt\
+	-freduce-all-givs -fargument-noalias-global  -fbranch-count-reg\
+	-fsched-spec-load-dangerous -fsched-spec -fsched-interblock \
+        -fgcse
+
+CWARN=-Wformat -Wtrigraphs -Wwrite-strings
+
+CFLAGS=-fallow-single-precision -fcond-mismatch\
+	-funsigned-bitfields -funsigned-char -fwritable-strings -trigraphs
+CXXFLAGS=
+
+LD_EXTRA_FLAGS=--no-whole-archive -noinhibit-exec --relax --sort-common -s -x
+C_MODEL=-march=i386 -freg-struct-return\
+	-mno-ieee-fp -malign-functions=2 -mbranch-cost=5
+
+LDFLAGS=$(addprefix -Xlinker ,$(LD_EXTRA_FLAGS))
+
+
+dmtic.exe: dmtic.c
+	egcs -S $(C_OPT) $(CWARN) $(CFLAGS) $(CXXFLAGS) $(C_MODEL) dmtic.c
+	gas2nasm dmtic.s dmtic.asm
+	del dmtic.s

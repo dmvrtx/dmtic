@@ -1,0 +1,33 @@
+; Local demonstration only: fictitious addresses, no external commands.
+[Main]
+Origin DMTic example station
+Address 2:999/1
+RobotNames DMTIC
+BadPwd templates/badpwd.tpl
+Inbound inbound/
+NewEchoPath areas/
+BadPath bad/
+LogName dmtic.log
+NetMail netmail/
+OutMail outmail/
+OutTics outtics/
+AreaList templates/arealist.tpl
+ForwardTpl templates/forward.tpl
+PassiveTpl templates/passive.tpl
+HelpPath templates/help.tpl
+Language @LANGUAGE@
+Station DMTic demo
+ExtractDiz No
+UpdFilesBBS No
+
+[Templates]
+Keyword HELP
+Template templates/helpfile.tpl
+Keyword LIST
+Template templates/avail.tpl
+Keyword INFO
+Template templates/info.tpl
+Keyword PAUSE
+Template templates/pause.tpl
+Keyword RESUME
+Template templates/resume.tpl

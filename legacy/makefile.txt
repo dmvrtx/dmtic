@@ -1,0 +1,11 @@
+all: dmtic.EXE dmtic.EXE
+
+dmtic.EXE: dmtic.o
+	gcc -Zemx32 -o dmtic.EXE dmtic.o
+
+dmtic.o: dmtic.c
+	gcc -Zwin32 -Wall -c -o dmtic.o dmtic.c
+
+dmtic.EXE:
+	gcc -Zemx32 -o dmtic.EXE
+

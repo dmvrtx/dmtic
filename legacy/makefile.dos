@@ -1,0 +1,33 @@
+C_OPT= -Os -fno-cse-skip-blocks	-fcse-follow-jumps \
+	-ffast-math -ffunction-cse -fschedule-insns2\
+	-fomit-frame-pointer -fpeephole -fno-keep-static-consts\
+	-fstrength-reduce -fthread-jumps -fmove-all-movables\
+	-fno-unroll-loops -fno-keep-inline-functions -frerun-loop-opt\
+	-freduce-all-givs -fbranch-count-reg\
+	-fsched-spec -fsched-interblock -fregmove\
+	-fgcse -fconserve-space -fstrict-aliasing
+
+CFLAGS=-fallow-single-precision -fcond-mismatch\
+	-funsigned-bitfields -funsigned-char -fwritable-strings
+
+LD_EXTRA_FLAGS=--no-whole-archive -noinhibit-exec --relax --sort-common -s -x
+C_MODEL=-march=i386 -freg-struct-return\
+	-mno-ieee-fp -malign-functions=2 -malign-jumps=1 -malign-loops=1
+
+CWARN=-Wformat -Wtrigraphs -Wwrite-strings
+
+LD_EXTRA_FLAGS=--no-whole-archive -noinhibit-exec --relax --sort-common
+
+LDFLAGS=$(addprefix -Xlinker ,$(LD_EXTRA_FLAGS))
+
+
+dmtic.exe: dmtic.c
+	egcs $(LDFLAGS) $(LIBRARIES) $(C_OPT) $(CWARN) $(CFLAGS) $(CXXFLAGS) $(C_MODEL) dmtic.c -o dmtic.exe
+#	djp -c a.out
+#	rm dmtic.exe
+#	upx --best dmtic.ex -o dmtic.exe
+#	rm dmtic.ex
+#	rm dmtic.exe
+#	copy /b d:\djgpp\bin\pmodstub.exe+a.cof dmtic.exe
+	stubedit dmtic.exe bufsize=32k
+	rmove a.*
